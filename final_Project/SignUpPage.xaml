@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="final_Project.SignUpPage"
+             FlowDirection="LeftToRight"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+              Shell.PresentationMode="Animated">
+
+    <ContentPage.Resources>
+        <Color x:Key="PrimaryGreen">#2E6B3F</Color>
+        <Color x:Key="TextDark">#1F3D2A</Color>
+        <Color x:Key="TextGray">#7C8A80</Color>
+        <Color x:Key="FieldBg">#CCFFFFFF</Color>
+
+        <Style x:Key="FieldBorder" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource FieldBg}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="HeightRequest" Value="50" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="30" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FieldEntry" TargetType="Entry">
+            <Setter Property="PlaceholderColor" Value="{StaticResource TextGray}" />
+            <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <x:String x:Key="ArrowBackData">M 8 0 L 0 8 L 8 16</x:String>
+    </ContentPage.Resources>
+
+    <!-- الخلفية: تدرج أخضر فاتح -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#A9C7AF" Offset="0.0" />
+                <GradientStop Color="#C3DFD3" Offset="0.6" />
+                <GradientStop Color="#C8E6DE" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="24,20,24,32" Spacing="0">
+
+                <!-- زر الرجوع -->
+                <Border WidthRequest="40" HeightRequest="40" HorizontalOptions="Start"
+                        BackgroundColor="#CCFFFFFF" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <Ellipse />
+                    </Border.StrokeShape>
+                    <Path Data="{StaticResource ArrowBackData}" Stroke="{StaticResource TextDark}"
+                          StrokeThickness="1.8" StrokeLineCap="Round" StrokeLineJoin="Round"
+                          HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- الشعار -->
+                <Image Source="alabarsmall.png" WidthRequest="119" HeightRequest="58"
+                       Aspect="AspectFit" HorizontalOptions="Center" Margin="0,4,0,0" />
+
+                <!-- العنوان -->
+                <Label Text="Sign Up to Recycle &amp;&#10;Earn Points"
+                       FontSize="26" FontAttributes="Bold,Italic"
+                       TextColor="{StaticResource TextDark}"
+                       Margin="12,24,0,0" />
+
+                <!-- الاسم -->
+                <Border Style="{StaticResource FieldBorder}" Margin="0,24,0,0">
+                    <Grid ColumnDefinitions="Auto,*" Padding="20,0" ColumnSpacing="12">
+                        <Image Grid.Column="0" Source="user_icon.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Entry x:Name="NameEntry" Grid.Column="1" Placeholder="Enter your name"
+                               Style="{StaticResource FieldEntry}" />
+                    </Grid>
+                </Border>
+
+                <!-- البريد -->
+                <Border Style="{StaticResource FieldBorder}" Margin="0,22,0,0">
+                    <Grid ColumnDefinitions="Auto,*" Padding="20,0" ColumnSpacing="12">
+                        <Image Grid.Column="0" Source="email.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Entry x:Name="EmailEntry" Grid.Column="1" Placeholder="Enter your email"
+                               Keyboard="Email" Style="{StaticResource FieldEntry}" />
+                    </Grid>
+                </Border>
+
+                <!-- كلمة المرور -->
+                <Border Style="{StaticResource FieldBorder}" Margin="0,22,0,0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="20,0" ColumnSpacing="12">
+                        <Image Grid.Column="0" Source="lock.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Entry x:Name="PasswordEntry" Grid.Column="1" Placeholder="Enter your password"
+                               IsPassword="True" Style="{StaticResource FieldEntry}" />
+                        <Image x:Name="PasswordEye" Grid.Column="2" Source="eyeoff_icon.png"
+                               WidthRequest="20" HeightRequest="20" VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTogglePassword" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                </Border>
+
+                <!-- تأكيد كلمة المرور -->
+                <Border Style="{StaticResource FieldBorder}" Margin="0,22,0,0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="20,0" ColumnSpacing="12">
+                        <Image Grid.Column="0" Source="lock.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" />
+                        <Entry x:Name="ConfirmEntry" Grid.Column="1" Placeholder="Confirm password"
+                               IsPassword="True" Style="{StaticResource FieldEntry}" />
+                        <Image x:Name="ConfirmEye" Grid.Column="2" Source="eyeoff_icon.png"
+                               WidthRequest="20" HeightRequest="20" VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleConfirm" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Grid>
+                </Border>
+
+                <!-- تذكرني -->
+                <HorizontalStackLayout Spacing="4" Margin="0,14,0,0">
+                    <CheckBox x:Name="RememberCheck" Color="{StaticResource PrimaryGreen}" IsChecked="True" />
+                    <Label Text="Remember me" FontSize="13" TextColor="{StaticResource TextGray}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!-- زر Sign Up -->
+                <Border BackgroundColor="{StaticResource PrimaryGreen}" StrokeThickness="0"
+                        HeightRequest="50" Margin="0,28,0,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="30" />
+                    </Border.StrokeShape>
+                    <Label Text="Sign Up" FontSize="18" FontAttributes="Bold" TextColor="White"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSignUpTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- فاصل -->
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12" Margin="0,28,0,0">
+                    <BoxView Grid.Column="0" HeightRequest="1" Color="#99FFFFFF" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="or Sign Up with" FontSize="13" TextColor="{StaticResource TextGray}" />
+                    <BoxView Grid.Column="2" HeightRequest="1" Color="#99FFFFFF" VerticalOptions="Center" />
+                </Grid>
+                <!-- Google / Facebook -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="17" Margin="0,24,0,0">
+                    <Border Grid.Column="0" BackgroundColor="#E6FFFFFF" StrokeThickness="0" HeightRequest="45">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25" />
+                        </Border.StrokeShape>
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                            <Image Source="google.png" WidthRequest="22" HeightRequest="22" />
+                            <Label Text="Google" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGoogleTapped" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#E6FFFFFF" StrokeThickness="0" HeightRequest="45">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25" />
+                        </Border.StrokeShape>
+                        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                            <Image Source="facebook.png" WidthRequest="22" HeightRequest="22" />
+                            <Label Text="Facebook" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFacebookTapped" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <!-- لديك حساب؟ -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,28,0,0">
+                    <Label Text="Already have an account?" FontSize="14" TextColor="{StaticResource TextGray}" />
+                    <Label Text="Login" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLoginTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

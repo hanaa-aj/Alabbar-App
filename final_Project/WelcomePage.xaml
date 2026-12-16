@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="final_Project.WelcomePage"
+             FlowDirection="LeftToRight"
+             BackgroundColor="#0F2A15"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+              Shell.PresentationMode="Animated">
+
+    <Grid>
+        <!-- خلفية الغابة: ضع صورتك باسم welcome_bg.jpg في Resources/Images -->
+        <Image Source="welcome.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill" />
+
+        <!-- طبقة تعتيم خفيفة لتحسين قراءة النص -->
+        <BoxView Color="#40000000" />
+
+        <!-- البطاقة الزجاجية -->
+        <Border HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="340"
+                HeightRequest="400"
+                Margin="26,0"
+                BackgroundColor="#4DA6B96A"
+                Stroke="#66FFFFFF"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Padding="31,0" VerticalOptions="Center" Spacing="0">
+
+                <Label Text="Welcome to Alabbar"
+                       FontSize="26" FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="Join the Green Journey"
+                       FontSize="16"
+                       TextColor="#E0E8D8"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,12,0,0" />
+
+                <!-- زر Sign In -->
+                <Border BackgroundColor="#13301A"
+                        StrokeThickness="0"
+                        HeightRequest="50"
+                        Margin="0,64,0,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="25" />
+                    </Border.StrokeShape>
+                    <Label Text="Sign In"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSignInTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- زر Sign Up -->
+                <Border BackgroundColor="#4DB5C46F"
+                        StrokeThickness="0"
+                        HeightRequest="50"
+                        Margin="0,28,0,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="25" />
+                    </Border.StrokeShape>
+                    <Label Text="Sign Up"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSignUpTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
